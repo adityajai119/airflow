@@ -639,9 +639,8 @@ callbacks run together in one child process. After preparing each callback's con
 requests permission from the manager immediately before calling user code. The manager
 acknowledges a claim once it has sent that permission or the child confirmed the target was
 absent; a permission it cannot send leaves the callback to be retried. This also applies during
-graceful shutdown. A file that fails to import confirms its targets absent, as when the processor
-reads callbacks from the database, unless an Execution API request failed and could have hidden
-them.
+graceful shutdown. A file that fails to import confirms its targets absent, unless an Execution
+API request failed and could have hidden them.
 
 If preparation fails or the child exits before either outcome, the manager retries that callback
 with backoff for up to ``[dag_processor] job_heartbeat_timeout``. Once that deadline expires,
